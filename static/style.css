@@ -245,6 +245,21 @@ main {
   object-fit: contain;
 }
 
+.avatar-box[data-state="loading"]::after {
+  content: 'Generating sign language...';
+  display: block;
+  text-align: center;
+  padding: 1rem;
+  color: var(--text-dim);
+  font-size: 0.9rem;
+  animation: pulse 1.5s ease-in-out infinite;
+}
+
+@keyframes pulse {
+  0%, 100% { opacity: 0.5; }
+  50% { opacity: 1; }
+}
+
 /* Hearing view */
 .incoming-area {
   background: var(--surface);

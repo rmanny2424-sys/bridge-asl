@@ -491,6 +491,12 @@ async function speakText(text) {
 
 // REST fallback for sign generation when WebRTC isn't connected
 async function generateSigningREST(text) {
+  const container = $('#avatar-container');
+  container.classList.remove('hidden');
+  const video = $('#avatar-video');
+  video.poster = '';
+  container.dataset.state = 'loading';
+
   try {
     const res = await fetch('/api/sign/generations', {
       method: 'POST',
@@ -499,8 +505,10 @@ async function generateSigningREST(text) {
     });
     const data = await res.json();
     if (data.id) pollSignGeneration(data.id);
+    else container.dataset.state = '';
   } catch (e) {
     console.error('Sign gen error:', e);
+    container.dataset.state = '';
   }
 }
 
@@ -528,6 +536,7 @@ function showAvatarVideoFromUrl(url) {
   const container = $('#avatar-container');
   const video = $('#avatar-video');
   container.classList.remove('hidden');
+  container.dataset.state = '';
   video.src = url;
   video.play();
 }
