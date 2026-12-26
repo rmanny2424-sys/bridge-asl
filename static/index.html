@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bridge — Real-Time ASL Communication</title>
+<link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+
+<header>
+  <h1>Bridge</h1>
+  <p class="tagline">Real-time ASL conversation. No interpreter needed.</p>
+</header>
+
+<div id="about-bar" class="about-bar">
+  <details>
+    <summary>What is Bridge?</summary>
+    <div class="about-content">
+      <p><strong>Bridge</strong> removes the barrier between Deaf signers and hearing speakers. A Deaf person signs into their camera; their words appear as text in real time. A hearing person types back; their words are spoken aloud and signed by an avatar in ASL.</p>
+      <p>No app to install. No interpreter to book. No appointment to schedule. Open a tab, start talking.</p>
+      <p><strong>Who it's for:</strong> Doctor's offices, pharmacies, banks, classrooms, workplaces, customer service counters — anywhere a Deaf person and a hearing person need to communicate right now.</p>
+      <p>Built with <a href="https://sign-speak.com" target="_blank">Sign-Speak's IRIS 5</a> — the most accurate ASL recognition model available.</p>
+    </div>
+  </details>
+</div>
+
+<main>
+  <!-- Role selection -->
+  <div id="role-select" class="panel-center">
+    <h2>I am...</h2>
+    <button class="role-btn" data-role="deaf" id="btn-deaf">
+      <span class="role-icon">👐</span>
+      <span class="role-label">A Deaf or Hard-of-Hearing person</span>
+      <span class="role-desc">I'll sign using my camera</span>
+    </button>
+    <button class="role-btn" data-role="hearing" id="btn-hearing">
+      <span class="role-icon">💬</span>
+      <span class="role-label">A hearing person</span>
+      <span class="role-desc">I'll type my responses</span>
+    </button>
+  </div>
+
+  <!-- Deaf user view -->
+  <div id="deaf-view" class="view hidden">
+    <div class="video-area">
+      <video id="deaf-camera" autoplay muted playsinline></video>
+      <div id="deaf-status" class="status-badge">Ready</div>
+    </div>
+    <div class="conversation-area">
+      <div id="deaf-transcript" class="transcript">
+        <div class="system-msg">Press "Start Signing" when you're ready. Your signs will appear as text here.</div>
+      </div>
+      <div class="controls">
+        <button id="btn-start-signing" class="primary-btn">Start Signing</button>
+        <button id="btn-stop-signing" class="secondary-btn hidden">Stop</button>
+      </div>
+    </div>
+    <div class="partner-area">
+      <h3>Their response</h3>
+      <div id="partner-response-deaf" class="partner-box">
+        <div class="system-msg">When they reply, their words will appear here — as text and as a signing avatar.</div>
+      </div>
+      <div id="avatar-container" class="avatar-box hidden">
+        <video id="avatar-video" autoplay playsinline></video>
+      </div>
+    </div>
+  </div>
+
+  <!-- Hearing user view -->
+  <div id="hearing-view" class="view hidden">
+    <div class="incoming-area">
+      <h3>They're signing</h3>
+      <div id="hearing-transcript" class="transcript">
+        <div class="system-msg">When they sign, their words appear here in real time.</div>
+      </div>
+    </div>
+    <div class="reply-area">
+      <h3>Your reply</h3>
+      <div class="input-row">
+        <textarea id="hearing-input" placeholder="Type your response..." rows="2"></textarea>
+        <button id="btn-send-reply" class="primary-btn">Send</button>
+      </div>
+      <div class="option-row">
+        <label><input type="checkbox" id="chk-speak" checked> Speak aloud</label>
+        <label><input type="checkbox" id="chk-sign"> Show avatar signing</label>
+      </div>
+      <div class="voice-input-row">
+        <button id="btn-voice-input" class="secondary-btn">🎤 Speak instead of type</button>
+        <span id="voice-status" class="voice-status"></span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Accessibility controls -->
+  <div id="a11y-bar" class="a11y-bar hidden">
+    <button class="small-btn" id="btn-text-up" aria-label="Increase text size">A+</button>
+    <button class="small-btn" id="btn-text-down" aria-label="Decrease text size">A-</button>
+    <button class="small-btn" id="btn-contrast" aria-label="Toggle high contrast">High Contrast</button>
+  </div>
+
+  <!-- Quick phrases for hearing user -->
+  <div id="quick-phrases" class="quick-phrases hidden">
+    <h4>Quick phrases</h4>
+    <div class="phrase-row">
+      <button class="phrase-btn" data-phrase="Hello, how can I help you?">Hello, how can I help?</button>
+      <button class="phrase-btn" data-phrase="Please wait one moment.">Please wait</button>
+      <button class="phrase-btn" data-phrase="Can you repeat that?">Repeat?</button>
+      <button class="phrase-btn" data-phrase="Thank you, have a good day.">Thank you</button>
+    </div>
+    <div class="phrase-row">
+      <button class="phrase-btn" data-phrase="Your appointment is at">Appointment at...</button>
+      <button class="phrase-btn" data-phrase="The total is">Total is...</button>
+      <button class="phrase-btn" data-phrase="Please sign your name here.">Sign here</button>
+      <button class="phrase-btn" data-phrase="Do you have any questions?">Questions?</button>
+    </div>
+  </div>
+
+  <!-- Shared session link -->
+  <div id="session-bar" class="hidden">
+    <span>Session: <code id="session-id"></code></span>
+    <button id="btn-copy-link" class="small-btn">Copy link for partner</button>
+    <button id="btn-back" class="small-btn">&larr; Back</button>
+  </div>
+</main>
+
+<footer>
+  <p>Built for the <a href="https://www.sign-speak.com/hackathon" target="_blank">IRIS 5 Hackathon</a> — powered by <a href="https://sign-speak.com" target="_blank">Sign-Speak</a></p>
+</footer>
+
+<script src="/static/bridge.js"></script>
+</body>
+</html>
