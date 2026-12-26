@@ -646,6 +646,46 @@ $('#btn-contrast').addEventListener('click', () => {
   document.body.classList.toggle('high-contrast');
 });
 
+// ---- Save transcript ----
+
+$('#btn-save-transcript').addEventListener('click', () => {
+  const transcriptEl = role === 'deaf' ? $('#deaf-transcript') : $('#hearing-transcript');
+  const partnerEl = role === 'deaf' ? $('#partner-response-deaf') : null;
+
+  let lines = [];
+  const now = new Date();
+  lines.push('Bridge — Conversation Transcript');
+  lines.push(`Date: ${now.toLocaleDateString()} ${now.toLocaleTimeString()}`);
+  lines.push(`Session: ${$('#session-id').textContent}`);
+  lines.push('---');
+  lines.push('');
+
+  if (transcriptEl) {
+    transcriptEl.querySelectorAll('.msg').forEach(msg => {
+      if (msg.classList.contains('signer')) {
+        lines.push('[Signer] ' + msg.textContent);
+      } else if (msg.classList.contains('speaker')) {
+        lines.push('[Speaker] ' + msg.textContent.replace(/^\u2192\s*/, ''));
+      }
+    });
+  }
+
+  if (partnerEl) {
+    partnerEl.querySelectorAll('.msg').forEach(msg => {
+      lines.push('[Speaker] ' + msg.textContent);
+    });
+  }
+
+  const text = lines.join('\n');
+  const blob = new Blob([text], { type: 'text/plain' });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url;
+  a.download = `bridge-transcript-${now.toISOString().slice(0, 10)}.txt`;
+  a.click();
+  URL.revokeObjectURL(url);
+});
+
 // ---- Copy link ----
 
 $('#btn-copy-link').addEventListener('click', () => {
