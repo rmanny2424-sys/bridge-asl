@@ -1,16 +1,30 @@
 # Bridge — Real-Time ASL Communication
 
-Bridge removes the barrier between Deaf signers and hearing speakers. No interpreter, no appointment, no app to install.
+Bridge is a prototype for short conversations between a Deaf signer and a hearing speaker, in one browser tab with nothing to install. It is not a replacement for an interpreter.
 
-## What it does
+## Status (December 31, 2026)
 
-A Deaf person signs into their camera. IRIS 5 recognizes their signs in real time and displays them as text. A hearing person types (or speaks) their response. The response is spoken aloud via text-to-speech and signed back by an avatar in ASL.
+Verified against the live Sign-Speak API:
 
-Two-way, real-time communication in a browser tab.
+- Typed and quick-phrase replies, spoken aloud with tts.1.
+- Each reply rendered as an ASL avatar video (slg.3) and shown on the Deaf person's side.
+- The real-time IRIS 5 session connects, is admitted, and starts recognizing.
+- Larger text, high contrast, and transcript export.
+
+Not yet tested or not yet built:
+
+- **Sign recognition with a real signer.** Bridge was built without a camera or a signer on hand. The session runs; what it recognizes is unverified.
+- **No Deaf or Hard-of-Hearing person has used Bridge yet.** That testing is the first next step.
+- **A link between two devices is not built.** The "Copy link for partner" button does not connect a second device. One device is handed back and forth.
+- Voice input and the real-time avatar stream are written but unverified.
+
+## What it is meant to do
+
+A Deaf person signs into their camera. IRIS 5 recognizes their signs and displays them as text. A hearing person types (or speaks) their response. The response is spoken aloud via text-to-speech and signed back by an avatar in ASL.
 
 ## Who it's for
 
-Doctor's offices, pharmacies, banks, classrooms, workplaces, customer service counters — anywhere a Deaf person and a hearing person need to communicate right now, without a booked interpreter.
+Short everyday exchanges where nobody books an interpreter: a pharmacy pickup, a bank window, a front desk. It is not meant for medical, legal, or other high-stakes conversations, where a qualified interpreter is the right answer.
 
 ## How it works
 
